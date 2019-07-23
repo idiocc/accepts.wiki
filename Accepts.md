@@ -1,0 +1,1 @@
+<typedefs narrow flatten>../accepts/types/index.xml</typedefs>

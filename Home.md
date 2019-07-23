@@ -1,1 +1,1 @@
-Welcome to the accepts wiki!
+Accepts is used to negotiate possible network variables, e.g., charsets, _etc_.
