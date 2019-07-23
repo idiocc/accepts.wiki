@@ -7,41 +7,41 @@
   <td><strong>types*</strong></td>
   <td><em>function((string \| !Array&lt;string&gt;)=, ...string): (string \| !Array&lt;string&gt; \| boolean)</em><br>Check if the given <code>type(s)</code> is acceptable, returning the best match when true, otherwise <code>false</code>, in which case you should respond with 406 "Not Acceptable".
       The <code>type</code> value may be a single mime type string such as "application/json", the extension name such as "json" or an array <code>["json", "html", "text/plain"]</code>. When a list or array is given the <em>best</em> match, if any is returned. When no types are given as arguments, returns all types accepted by the client in the preference order. <em>Examples</em>:
-      - [Accept: text/html]
+      <li>[Accept: text/html]</li>
       <code>this.types('html') =&gt; "html"</code>
-      - [Accept: text/＊, application/json]
+      <li>[Accept: text/＊, application/json]</li>
       <code>this.types('html') => "html"</code>
       <code>this.types('text/html') => "text/html"</code>
       <code>this.types('json', 'text') => "json"</code>
       <code>this.types('application/json') => "application/json"</code>
-      - [Accept: text/＊, application/json]
+      <li>[Accept: text/＊, application/json]</li>
       <code>this.types('image/png') => false</code>
       <code>this.types('png') => false</code>
-      - [Accept: text/＊;q=.5, application/json]
+      <li>[Accept: text/＊;q=.5, application/json]</li>
       <code>this.types(['html', 'json']) => "json"</code>
       <code>this.types('html', 'json') => "json"</code>
-      - [Accept: application/＊;q=0.2, image/jpeg;q=0.8, text/html, text/plain]
+      <li>[Accept: application/＊;q=0.2, image/jpeg;q=0.8, text/html, text/plain]</li>
       <code>this.types() => ["text/html", "text/plain", "image/jpeg", "application/＊"]</code></td>
 </tr>
  <tr>
   <td><strong>type*</strong></td>
   <td><em>function((string \| !Array&lt;string&gt;)=, ...string): (string \| !Array&lt;string&gt; \| boolean)</em><br>Check if the given <code>type(s)</code> is acceptable, returning the best match when true, otherwise <code>false</code>, in which case you should respond with 406 "Not Acceptable".
       The <code>type</code> value may be a single mime type string such as "application/json", the extension name such as "json" or an array <code>["json", "html", "text/plain"]</code>. When a list or array is given the <em>best</em> match, if any is returned. When no types are given as arguments, returns all types accepted by the client in the preference order. <em>Examples</em>:
-      - [Accept: text/html]
+      <li>[Accept: text/html]</li>
       <code>this.types('html') =&gt; "html"</code>
-      - [Accept: text/＊, application/json]
+      <li>[Accept: text/＊, application/json]</li>
       <code>this.types('html') => "html"</code>
       <code>this.types('text/html') => "text/html"</code>
       <code>this.types('json', 'text') => "json"</code>
       <code>this.types('application/json') => "application/json"</code>
-      - [Accept: text/＊, application/json]
+      <li>[Accept: text/＊, application/json]</li>
       <code>this.types('image/png') => false</code>
       <code>this.types('png') => false</code>
-      - [Accept: text/＊;q=.5, application/json]
+      <li>[Accept: text/＊;q=.5, application/json]</li>
       <code>this.types(['html', 'json']) => "json"</code>
       <code>this.types('html', 'json') => "json"</code>
       When no types are given as arguments, returns all types accepted by the client in the preference order. <em>For example</em>:
-      - [Accept: application/＊;q=0.2, image/jpeg;q=0.8, text/html, text/plain]
+      <li>[Accept: application/＊;q=0.2, image/jpeg;q=0.8, text/html, text/plain]</li>
       <code>this.types() => ["text/html", "text/plain", "image/jpeg", "application/＊"]</code></td>
 </tr>
  <tr>
