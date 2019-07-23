@@ -1,0 +1,17 @@
+{
+  "name": "accepts.wiki",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "w": "yarn-s wi wf wa",
+    "wi": "NODE_DEBUG=documentary doc ../accepts/Home.md -o Home.md",
+    "wf": "NODE_DEBUG=documentary doc ../accepts/_Footer.md -o _Footer.md"
+  },
+  "repository": "git@github.com:idiocc/accepts.wiki.git",
+  "author": "Anton <anton@adc.sh>",
+  "license": "MIT",
+  "dependencies": {
+    "documentary": "^1.27.7",
+    "yarn-s": "^1.1.0"
+  }
+}
