@@ -5,7 +5,7 @@
   <th>Type &amp; Description</th>
  </tr></thead>
  <tr>
-  <td rowSpan="3"><strong>types*</strong></td>
+  <td rowSpan="3"><strong>types*</strong><br><strong>type*</strong></td>
   <td><em>function((string | !Array&lt;string&gt;)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
  </tr>
  <tr></tr>
@@ -52,15 +52,7 @@ _Examples_:
   </td>
  </tr>
  <tr>
-  <td rowSpan="3"><strong>type*</strong></td>
-  <td><em>function((string | !Array&lt;string&gt;)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>An alias for <code>.types</code>.</td>
- </tr>
- <tr>
-  <td rowSpan="3"><strong>encodings*</strong></td>
+  <td rowSpan="3"><strong>encodings*</strong><br><strong>encoding*</strong></td>
   <td><em>function((string | !Array&lt;string&gt;)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
  </tr>
  <tr></tr>
@@ -68,15 +60,7 @@ _Examples_:
   <td>Return accepted encodings or best fit based on <code>encodings</code>. Given <code>Accept-Encoding: gzip, deflate</code> an array sorted by quality is returned: <code>['gzip', 'deflate']</code>.</td>
  </tr>
  <tr>
-  <td rowSpan="3"><strong>encoding*</strong></td>
-  <td><em>function((string | !Array&lt;string&gt;)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>An alias for <code>.encodings</code>.</td>
- </tr>
- <tr>
-  <td rowSpan="3"><strong>charsets*</strong></td>
+  <td rowSpan="3"><strong>charsets*</strong><br><strong>charset*</strong></td>
   <td><em>function((string | !Array&lt;string&gt;)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
  </tr>
  <tr></tr>
@@ -84,43 +68,11 @@ _Examples_:
   <td>Return accepted charsets or best fit based on <code>charsets</code>. Given <code>Accept-Charset: utf-8, iso-8859-1;q=0.2, utf-7;q=0.5</code> an array sorted by quality is returned: <code>['utf-8', 'utf-7', 'iso-8859-1']</code>.</td>
  </tr>
  <tr>
-  <td rowSpan="3"><strong>charset*</strong></td>
-  <td><em>function((string | !Array&lt;string&gt;)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>An alias for <code>.charsets</code>.</td>
- </tr>
- <tr>
-  <td rowSpan="3"><strong>languages*</strong></td>
+  <td rowSpan="3"><strong>languages*</strong><br><strong>language*</strong><br><strong>langs*</strong><br><strong>lang*</strong></td>
   <td><em>function((string | !Array&lt;string&gt;)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
  </tr>
  <tr></tr>
  <tr>
   <td>Return accepted languages or best fit based on <code>langs</code>. Given <code>Accept-Language: en;q=0.8, es, pt</code> an array sorted by quality is returned: <code>['es', 'pt', 'en']</code>.</td>
- </tr>
- <tr>
-  <td rowSpan="3"><strong>language*</strong></td>
-  <td><em>function((string | !Array&lt;string&gt;)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>An alias for <code>.laguages</code>.</td>
- </tr>
- <tr>
-  <td rowSpan="3"><strong>langs*</strong></td>
-  <td><em>function((string | !Array&lt;string&gt;)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>An alias for <code>.laguages</code>.</td>
- </tr>
- <tr>
-  <td rowSpan="3"><strong>lang*</strong></td>
-  <td><em>function((string | !Array&lt;string&gt;)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>An alias for <code>.langs</code>.</td>
  </tr>
 </table>
