@@ -1,28 +1,28 @@
-<strong><a name="type-_goaaccepts">`_goa.Accepts`</a></strong>: Higher-Level Content Negotiation.<table>
-<thead><tr>
- <th>Name</th>
- <th>Type & Description</th>
-</tr></thead>
-<tr>
+<strong><a name="type-_goaaccepts">`_goa.Accepts`</a></strong>: Higher-Level Content Negotiation.
+<table>
+ <thead><tr>
+  <th>Name</th>
+  <th>Type &amp; Description</th>
+ </tr></thead>
+ <tr>
+  <td rowSpan="2"><strong>types*</strong></td>
+  <td><em>function((string | !Array&lt;string&gt;)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
+ </tr>
+ <tr>
   <td>
 
-<strong>types*</strong>
-</td>
-  <td>
+Check if the given `type(s)` is acceptable, returning the best match when true, otherwise `false`, in which case you should respond with 406 "Not Acceptable".
 
-<em>function((string \| !Array&lt;string&gt;)=, ...string): (string \| !Array&lt;string&gt; \| boolean)</em><br>
-Check if the given <code>type(s)</code> is acceptable, returning the best match when true, otherwise <code>false</code>, in which case you should respond with 406 "Not Acceptable".
+The `type` value may be a single mime type string such as "application/json", the extension name such as "json" or an array `["json", "html", "text/plain"]`. When a list or array is given the _best_ match, if any is returned. When no types are given as arguments, returns all types accepted by the client in the preference order.
 
-The <code>type</code> value may be a single mime type string such as "application/json", the extension name such as "json" or an array <code>["json", "html", "text/plain"]</code>. When a list or array is given the <em>best</em> match, if any is returned. When no types are given as arguments, returns all types accepted by the client in the preference order.
+_Examples_:
 
-<em>Examples</em>:
-
-<li>Accept: text/html</li>
+- Accept: text/html
 
     ```js
     this.types('html') => "html"
     ```
-<li>Accept: text/＊, application/json</li>
+- Accept: text/＊, application/json
 
     ```js
     this.types('html') => "html"
@@ -30,142 +30,87 @@ The <code>type</code> value may be a single mime type string such as "applicatio
     this.types('json', 'text') => "json"
     this.types('application/json') => "application/json"
     ```
-<li>Accept: text/＊, application/json</li>
+- Accept: text/＊, application/json
 
     ```js
     this.types('image/png') => false
     this.types('png') => false
     ```
-<li>Accept: text/＊;q=.5, application/json</li>
+- Accept: text/＊;q=.5, application/json
 
     ```js
     this.types(['html', 'json']) => "json"
     this.types('html', 'json') => "json"
     ```
-<li>Accept: application/＊;q=0.2, image/jpeg;q=0.8, text/html, text/plain</li>
+- Accept: application/＊;q=0.2, image/jpeg;q=0.8, text/html, text/plain
 
     ```js
     this.types() => ["text/html", "text/plain",
       "image/jpeg", "application/＊"]
     ```
-</td>
-</tr>
+  </td>
+ </tr>
  <tr>
-  <td>
-
-<strong>type*</strong>
-</td>
-  <td>
-
-<em>function((string \| !Array&lt;string&gt;)=, ...string): (string \| !Array&lt;string&gt; \| boolean)</em><br>
-Check if the given <code>type(s)</code> is acceptable, returning the best match when true, otherwise <code>false</code>, in which case you should respond with 406 "Not Acceptable".
-The <code>type</code> value may be a single mime type string such as "application/json", the extension name such as "json" or an array <code>["json", "html", "text/plain"]</code>. When a list or array is given the <em>best</em> match, if any is returned. When no types are given as arguments, returns all types accepted by the client in the preference order. <em>Examples</em>:
-<li>[Accept: text/html]</li>
-<code>this.types('html') =&gt; "html"</code>
-<li>[Accept: text/＊, application/json]</li>
-```js
-this.types('html') => "html"`
-this.types('text/html') => "text/html"
-this.types('json', 'text') => "json"
-this.types('application/json') => "application/json"
-```
-<li>[Accept: text/＊, application/json]</li>
-<code>this.types('image/png') => false</code>
-<code>this.types('png') => false</code>
-<li>[Accept: text/＊;q=.5, application/json]</li>
-<code>this.types(['html', 'json']) => "json"</code>
-<code>this.types('html', 'json') => "json"</code>
-When no types are given as arguments, returns all types accepted by the client in the preference order. <em>For example</em>:
-<li>[Accept: application/＊;q=0.2, image/jpeg;q=0.8, text/html, text/plain]</li>
-<code>this.types() => ["text/html", "text/plain", "image/jpeg", "application/＊"]</code>
-</td>
-</tr>
+  <td rowSpan="2"><strong>type*</strong></td>
+  <td><em>function((string | !Array&lt;string&gt;)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
+ </tr>
  <tr>
-  <td>
-
-<strong>encodings*</strong>
-</td>
-  <td>
-
-<em>function((string \| !Array&lt;string&gt;)=, ...string): (string \| !Array&lt;string&gt; \| boolean)</em><br>
-Return accepted encodings or best fit based on <code>encodings</code>. Given <code>Accept-Encoding: gzip, deflate</code> an array sorted by quality is returned: <code>['gzip', 'deflate']</code>.
-</td>
-</tr>
+  <td>An alias for <code>.types</code>.</td>
+ </tr>
  <tr>
-  <td>
-
-<strong>encoding*</strong>
-</td>
-  <td>
-
-<em>function((string \| !Array&lt;string&gt;)=, ...string): (string \| !Array&lt;string&gt; \| boolean)</em><br>
-Return accepted encodings or best fit based on <code>encodings</code>. Given <code>Accept-Encoding: gzip, deflate</code> an array sorted by quality is returned: <code>['gzip', 'deflate']</code>.
-</td>
-</tr>
+  <td rowSpan="2"><strong>encodings*</strong></td>
+  <td><em>function((string | !Array&lt;string&gt;)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
+ </tr>
  <tr>
-  <td>
-
-<strong>charsets*</strong>
-</td>
-  <td>
-
-<em>function((string \| !Array&lt;string&gt;)=, ...string): (string \| !Array&lt;string&gt; \| boolean)</em><br>
-Return accepted charsets or best fit based on <code>charsets</code>. Given <code>Accept-Charset: utf-8, iso-8859-1;q=0.2, utf-7;q=0.5</code> an array sorted by quality is returned: <code>['utf-8', 'utf-7', 'iso-8859-1']</code>.
-</td>
-</tr>
+  <td>Return accepted encodings or best fit based on <code>encodings</code>. Given <code>Accept-Encoding: gzip, deflate</code> an array sorted by quality is returned: <code>['gzip', 'deflate']</code>.</td>
+ </tr>
  <tr>
-  <td>
-
-<strong>charset*</strong>
-</td>
-  <td>
-
-<em>function((string \| !Array&lt;string&gt;)=, ...string): (string \| !Array&lt;string&gt; \| boolean)</em><br>
-Return accepted charsets or best fit based on <code>charsets</code>. Given <code>Accept-Charset: utf-8, iso-8859-1;q=0.2, utf-7;q=0.5</code> an array sorted by quality is returned: <code>['utf-8', 'utf-7', 'iso-8859-1']</code>.
-</td>
-</tr>
+  <td rowSpan="2"><strong>encoding*</strong></td>
+  <td><em>function((string | !Array&lt;string&gt;)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
+ </tr>
  <tr>
-  <td>
-
-<strong>languages*</strong>
-</td>
-  <td>
-
-<em>function((string \| !Array&lt;string&gt;)=, ...string): (string \| !Array&lt;string&gt; \| boolean)</em><br>
-Return accepted languages or best fit based on <code>langs</code>. Given <code>Accept-Language: en;q=0.8, es, pt</code> an array sorted by quality is returned: <code>['es', 'pt', 'en']</code>.
-</td>
-</tr>
+  <td>Return accepted encodings or best fit based on <code>encodings</code>. Given <code>Accept-Encoding: gzip, deflate</code> an array sorted by quality is returned: <code>['gzip', 'deflate']</code>.</td>
+ </tr>
  <tr>
-  <td>
-
-<strong>langs*</strong>
-</td>
-  <td>
-
-<em>function((string \| !Array&lt;string&gt;)=, ...string): (string \| !Array&lt;string&gt; \| boolean)</em><br>
-Return accepted languages or best fit based on <code>langs</code>. Given <code>Accept-Language: en;q=0.8, es, pt</code> an array sorted by quality is returned: <code>['es', 'pt', 'en']</code>.
-</td>
-</tr>
+  <td rowSpan="2"><strong>charsets*</strong></td>
+  <td><em>function((string | !Array&lt;string&gt;)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
+ </tr>
  <tr>
-  <td>
-
-<strong>lang*</strong>
-</td>
-  <td>
-
-<em>function((string \| !Array&lt;string&gt;)=, ...string): (string \| !Array&lt;string&gt; \| boolean)</em><br>
-Return accepted languages or best fit based on <code>langs</code>. Given <code>Accept-Language: en;q=0.8, es, pt</code> an array sorted by quality is returned: <code>['es', 'pt', 'en']</code>.
-</td>
-</tr>
+  <td>Return accepted charsets or best fit based on <code>charsets</code>. Given <code>Accept-Charset: utf-8, iso-8859-1;q=0.2, utf-7;q=0.5</code> an array sorted by quality is returned: <code>['utf-8', 'utf-7', 'iso-8859-1']</code>.</td>
+ </tr>
  <tr>
-  <td>
-
-<strong>language*</strong>
-</td>
-  <td>
-
-<em>function((string \| !Array&lt;string&gt;)=, ...string): (string \| !Array&lt;string&gt; \| boolean)</em><br>
-Return accepted languages or best fit based on <code>langs</code>. Given <code>Accept-Language: en;q=0.8, es, pt</code> an array sorted by quality is returned: <code>['es', 'pt', 'en']</code>.
-</td>
-</tr>
+  <td rowSpan="2"><strong>charset*</strong></td>
+  <td><em>function((string | !Array&lt;string&gt;)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
+ </tr>
+ <tr>
+  <td>Return accepted charsets or best fit based on <code>charsets</code>. Given <code>Accept-Charset: utf-8, iso-8859-1;q=0.2, utf-7;q=0.5</code> an array sorted by quality is returned: <code>['utf-8', 'utf-7', 'iso-8859-1']</code>.</td>
+ </tr>
+ <tr>
+  <td rowSpan="2"><strong>languages*</strong></td>
+  <td><em>function((string | !Array&lt;string&gt;)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
+ </tr>
+ <tr>
+  <td>Return accepted languages or best fit based on <code>langs</code>. Given <code>Accept-Language: en;q=0.8, es, pt</code> an array sorted by quality is returned: <code>['es', 'pt', 'en']</code>.</td>
+ </tr>
+ <tr>
+  <td rowSpan="2"><strong>langs*</strong></td>
+  <td><em>function((string | !Array&lt;string&gt;)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
+ </tr>
+ <tr>
+  <td>Return accepted languages or best fit based on <code>langs</code>. Given <code>Accept-Language: en;q=0.8, es, pt</code> an array sorted by quality is returned: <code>['es', 'pt', 'en']</code>.</td>
+ </tr>
+ <tr>
+  <td rowSpan="2"><strong>lang*</strong></td>
+  <td><em>function((string | !Array&lt;string&gt;)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
+ </tr>
+ <tr>
+  <td>Return accepted languages or best fit based on <code>langs</code>. Given <code>Accept-Language: en;q=0.8, es, pt</code> an array sorted by quality is returned: <code>['es', 'pt', 'en']</code>.</td>
+ </tr>
+ <tr>
+  <td rowSpan="2"><strong>language*</strong></td>
+  <td><em>function((string | !Array&lt;string&gt;)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
+ </tr>
+ <tr>
+  <td>Return accepted languages or best fit based on <code>langs</code>. Given <code>Accept-Language: en;q=0.8, es, pt</code> an array sorted by quality is returned: <code>['es', 'pt', 'en']</code>.</td>
+ </tr>
 </table>
