@@ -3,16 +3,13 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "w": "yarn-s wi wf wa",
-    "wa": "NODE_DEBUG=documentary doc ../accepts/wiki/Accepts.md -o Accepts.md",
-    "wf": "NODE_DEBUG=documentary doc ../accepts/wiki/_Footer.md -o _Footer.md",
-    "wi": "NODE_DEBUG=documentary doc ../accepts/wiki/Home.md -o Home.md"
+    "wiki": "NODE_DEBUG=documentary doc ../accepts/wiki/ -W"
   },
   "repository": "git@github.com:idiocc/accepts.wiki.git",
   "author": "Anton <anton@adc.sh>",
   "license": "MIT",
   "dependencies": {
-    "documentary": "^1.27.7",
+    "documentary": "^1.28.0",
     "yarn-s": "^1.1.0"
   }
 }
